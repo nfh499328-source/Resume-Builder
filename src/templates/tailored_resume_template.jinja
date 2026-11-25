@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ data.get('personal info', {}).get('name', 'Resume') }}</title>
+    <style>
+        :root {
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --muted: #4b5563;
+            --heading: #0f172a;
+            --rule: #d1d5db;
+            --accent: #929292;
+        }
+
+
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .resume {
+            max-width: 960px;
+            margin: 0px 0px;
+            padding: 0px 20px;
+
+        }
+
+        .header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 18px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.3rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--heading);
+            text-align: center;
+        }
+
+        .subtitle {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .contact {
+            margin-top: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 8px;
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .contact span:not(:last-child)::after {
+            content: "|";
+            margin-left: 8px;
+            color: var(--rule);
+        }
+
+        section {
+            margin-top: 15px;
+        }
+
+        .section-title {
+            margin: 0 0 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--rule);
+            color: var(--heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .entry {
+            margin-top: 4px;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .company {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .role {
+            font-weight: 600;
+        }
+
+        .details {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .details li {
+            
+        }
+
+        .skills {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .skills li {
+            margin-bottom: 8px;
+        }
+
+        .skills strong {
+            color: var(--heading);
+        }
+
+        @media (max-width: 700px) {
+            .resume {
+                margin: 0;
+                padding: 24px 20px;
+                border: none;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <header class="header">
+            {% set personal = data.get('personal info', {}) %}
+
+            <h1>{{ personal.get('name', 'Your Name') }}</h1>
+            <div class="contact">
+                <span>{{ personal.get('address') }}</span>
+                <span>{{personal.get('city')}}, {{personal.get('province')}} {{personal.get('postal_code')}}</span>
+                <span>{{ personal.get('phone#') }}</span>
+                <span>{{ personal.get('email') }}</span>
+
+                {% if personal.get('linkedin') %}
+                    <span>{{ personal.get('linkedin') }}</span>
+                {% endif %}
+
+                {% if personal.get('github') %}
+                    <span>{{ personal.get('github') }}</span>
+                {% endif %}
+                
+                {% if personal.get('website') %}
+                    <span>{{ personal.get('website') }}</span>
+                {% endif %}
+            </div>
+        </header>
+
+        {% if data.get('education') %}
+        <section>
+            <h2 class="section-title">Education</h2>
+            {% for _, entry in data['education']|dictsort %}
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="company">{{ entry.get('university_name', 'University') }}</div>
+                    <div class="meta">{{entry.get('city')}}, {{entry.get('province')}}</div>
+                </div>
+                <div class="entry-header">
+                    <div class="contact">{{ entry.get('degree_name') }}, {{ entry.get('stream')}}, {{ entry.get('gpa') }}</div>
+                    <div class="meta">{{ entry.get('graduation_date') }}</div>
+                </div>
+
+                {% if entry.get('awards') %}
+                    <div class="meta">Awards: {{ entry.get('awards') | join(', ') }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if data.get('work experience') %}
+        <section>
+            <h2 class="section-title">Work Experience</h2>
+            {% for _, entry in data['work experience']|dictsort %}
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="company">{{ entry.get('organization_name', 'Organization') }}</div>
+                    <div class="meta">{{entry.get('city')}}, {{entry.get('province')}}</div>
+  
+                </div>
+
+                <div class="entry-header">
+                    <div class="role">{{ entry.get('position_title', 'Role') }}</div>
+                    <div class="meta">{{ entry.get('time_period', '') }}</div>
+                </div>
+                
+
+                {% if entry.get('all_contributions') %}
+                <ul class="details">
+                    {% for _, bullet in entry['all_contributions']|dictsort %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if data.get('volunteer experience') %}
+        <section>
+            <h2 class="section-title">Volunteer Experience</h2>
+            {% for _, entry in data['volunteer experience']|dictsort %}
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="company">{{ entry.get('organization_name', 'Organization') }}</div>
+                    <div class="meta">{{ entry.get('city') }}, {{ entry.get('province') }}</div>                    
+                </div>
+
+                <div class="entry-header">
+                    <div class="role">{{ entry.get('role', 'Role') }}</div>
+                    <div class="meta">{{ entry.get('time_period', '') }}</div>
+                </div>
+                
+
+                {% if entry.get('all_contributions') %}
+                <ul class="details">
+                    {% for _, bullet in entry['all_contributions']|dictsort %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if data.get('applied projects') %}
+        <section>
+            <h2 class="section-title">Applied Projects</h2>
+            {% for _, entry in data['applied projects']|dictsort %}
+            <div class="entry">
+                <div class="entry-header">
+                    <div class="company">{{ entry.get('project_name', 'Project') }}</div>
+                    <div class="meta">{{ entry.get('time_period', '') }}</div>
+                </div>
+                <div class="role">{{ entry.get('role', 'Role') }}</div>
+                {% if entry.get('all_contributions') %}
+                <ul class="details">
+                    {% for _, bullet in entry['all_contributions']|dictsort %}
+                    <li>{{ bullet }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if data.get('skills & interests') %}
+        <section>
+            <h2 class="section-title">Skills &amp; Interests</h2>
+            <ul class="skills">
+                {% for key, value in data['skills & interests'].items() %}
+                <li><strong>{{ key }}:</strong> {{ value }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </div>
+</body>
+</html>

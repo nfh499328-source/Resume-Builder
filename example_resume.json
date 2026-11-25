@@ -1,0 +1,90 @@
+{
+    "personal info": {
+        "name": "John Smith",
+        "address": "290 Bremner Blvd",
+        "city": "Toronto",
+        "province": "Ontario",
+        "postal_code": "M5V 3L9",
+        "phone#": "(613) 520-0124",
+        "email": "johnSmith@gmail.com",
+        "linkedin": "linkedin.com/in/johnsmith",
+        "github": "github.com/johnsmith",
+        "website": "johnsmith.dev"
+    },
+    "education": {
+        "1": {
+            "university_name": "University of Toronto",
+            "city": "Toronto",
+            "province": "Ontario",
+            "graduation_date": "MAY 2028",
+            "degree_name": "Bachelor of Commerce",
+            "stream": "Operations",
+            "country": "Canada",
+            "gpa": "3.0",
+            "relevant_course_work": [],
+            "thesis": [],
+            "awards": []
+        }
+    },
+    "work experience": {
+        "1": {
+            "organization_name": "Mcdonalds",
+            "position_title": "Team Member",
+            "city": "Markham",
+            "province": "Ontario",
+            "time_period": "MARCH 2025 - PRESENT",
+            "all_contributions": {
+                "1": "Managed a high volume of front-counter and drive-thru orders during peak lunch rushes, processing over 150 transactions per shift while maintaining a 95% customer satisfaction rating.",
+                "2": "Operated Point-of-Sale (POS) registers handling up to $3,000 in daily cash and card transactions, achieving zero register shortages over a 6-month period.",
+                "3": "De-escalated and resolved an average of 10+ customer order discrepancies daily with empathy and speed, turning negative experiences into repeat visits and improving store McDVoice survey scores.",
+                "4": "Collaborated with a 5-person drive-thru team during peak hours to streamline order taking and bagging, helping reduce average window wait times by 15 seconds."
+            }
+        },
+        "2": {
+            "organization_name": "Walmart",
+            "position_title": "Sales Associate",
+            "city": "Toronto",
+            "province": "Ontario",
+            "time_period": "MARCH 2022 - MAY 2023",
+            "all_contributions": {
+                "1": "Processed an average of 200+ cash, credit, and digital transactions per shift during peak store hours, maintaining 99.9% cash drawer accuracy and zero discrepancies.",
+                "2": "Resolved customer returns, exchanges, and price-match inquiries for 150+ items per shift while strictly following company policies to prevent shrink and boost satisfaction scores."
+            }
+        }
+    },
+    "volunteer experience": {
+        "1": {
+            "organization_name": "Toronto Food Bank",
+            "role": "Marketing Leader",
+            "city": "Toronto",
+            "province": "Ontario",
+            "time_period": "AUGUST 2023 - MARCH 2024",
+            "all_contributions": {
+                "1": "Developed and executed a targeted cross-promotion social media strategy, growing active follower count by over 300% in 3 months."
+            }
+        }
+    },
+    "applied projects": {
+        "1": {
+            "project_name": "3D Snake Game",
+            "role": "Lead Developer",
+            "time_period": "APRIL 2026 - SEPTEMBER 2026",
+            "all_contributions": {
+                "1": "Designed and developed a 3D version of the snake game using godot"
+            }
+        },
+        "2": {
+            "project_name": "Snake Game AI",
+            "role": "Lead Developer",
+            "time_period": "JANUARY 2026 - MARCH 2026",
+            "all_contributions": {
+                "1": "Designed and developed an agent that can beat snake game using reinforcement learning methods"
+            }
+        }
+    },
+    "skills & interests": {
+        "technical": "C, C++, C#, Python",
+        "language": "German (Moderately Fluent)",
+        "Interests": "Reading, Swimming"
+    }
+}
