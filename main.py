@@ -3,7 +3,7 @@ from src.ResumeBuilder import ResumeBuilder
 
 def main():
     file_path = "example_resume.json"
-    job_posting_file_path = "example_job_posting.txt"
+    job_posting_file_path = "example_job_posting2.txt"
 
     resume_builder = ResumeBuilder(file_path, "tailored_resume_template.jinja",)
     with open("regular_output.html", "w", encoding="utf-8") as file:

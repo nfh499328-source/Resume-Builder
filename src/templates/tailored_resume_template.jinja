@@ -14,119 +14,129 @@
             --accent: #929292;
         }
 
-
+        @page {
+            size: Letter;
+            margin: 0.45in;
+        }
 
         body {
             margin: 0;
             font-family: Arial, Helvetica, sans-serif;
             color: var(--text);
-            line-height: 1.4;
+            font-size: 11pt;
+            line-height: 1.25;
         }
 
         .resume {
-            max-width: 960px;
-            margin: 0px 0px;
-            padding: 0px 20px;
-
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0.2in 0.35in;
         }
 
         .header {
             border-bottom: 2px solid var(--accent);
-            padding-bottom: 18px;
+            padding-bottom: 8px;
             text-align: center;
         }
 
         h1 {
             margin: 0;
-            font-size: 2.3rem;
-            letter-spacing: 0.04em;
+            font-size: 26px;
+            letter-spacing: 0.02em;
             text-transform: uppercase;
             color: var(--heading);
             text-align: center;
         }
 
         .subtitle {
-            margin-top: 8px;
+            margin-top: 4px;
             color: var(--muted);
-            font-size: 1rem;
+            font-size: 10pt;
             font-weight: 600;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
         }
 
         .contact {
-            margin-top: 4px;
+            margin-top: 3px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 8px;
+            gap: 4px 6px;
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 10pt;
             text-align: center;
         }
 
         .contact span:not(:last-child)::after {
             content: "|";
-            margin-left: 8px;
+            margin-left: 6px;
             color: var(--rule);
         }
 
         section {
-            margin-top: 15px;
+            margin-top: 8px;
         }
 
         .section-title {
-            margin: 0 0 6px;
-            padding-bottom: 6px;
+            margin: 0 0 4px;
+            padding-bottom: 3px;
             border-bottom: 1px solid var(--rule);
             color: var(--heading);
-            font-size: 1.1rem;
+            font-size: 11pt;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
         }
 
         .entry {
-            margin-top: 4px;
+            margin-top: 3px;
         }
 
         .entry-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 14px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .company {
-            font-size: 1.05rem;
+            font-size: 11pt;
             font-weight: 700;
             color: var(--heading);
         }
 
         .meta {
-            font-size: 0.9rem;
+            font-size: 10px;
             color: var(--muted);
             font-weight: 600;
         }
 
+        .coursework {
+            font-size: 10pt;
+            font-weight: 400;
+        }
+
         .role {
+            font-size: 10.5pt;
             font-weight: 600;
         }
 
         .details {
-            margin: 0;
-            padding-left: 22px;
+            margin: 2px 0 0;
+            padding-left: 16px;
+            line-height: 1.2;
         }
-
 
         .skills {
             margin: 0;
-            padding-left: 22px;
+            padding-left: 16px;
         }
 
+        .details li,
         .skills li {
-            margin-bottom: 8px;
+            margin-bottom: 2px;
         }
 
         .skills strong {
@@ -136,12 +146,20 @@
         @media (max-width: 700px) {
             .resume {
                 margin: 0;
-                padding: 24px 20px;
+                padding: 12px 14px;
                 border: none;
             }
 
             h1 {
-                font-size: 1.8rem;
+                font-size: 24px;
+            }
+        }
+
+        @media print {
+            .resume {
+                max-width: none;
+                margin: 0;
+                padding: 0;
             }
         }
     </style>
@@ -178,13 +196,18 @@
             {% for _, entry in data['education']|dictsort %}
             <div class="entry">
                 <div class="entry-header">
-                    <div class="company">{{ entry.get('university_name', 'University') }}</div>
+                    <div class="company">{{ entry.get('location_name', 'University') }}</div>
                     <div class="meta">{{entry.get('city')}}, {{entry.get('province')}}</div>
                 </div>
                 <div class="entry-header">
-                    <div class="contact">{{ entry.get('degree_name') }}, {{ entry.get('stream')}}, {{ entry.get('gpa') }}</div>
+                    <div class="contact"><b>{{""~entry.get('degree_name')~","}} {{""~entry.get('stream')~","}}</b>{{ entry.get('gpa') }}</div>
                     <div class="meta">{{ entry.get('graduation_date') }}</div>
                 </div>
+
+                {% set coursework = entry.get('relevant_course_work') %}
+                {% if coursework %}
+                    <div class="meta coursework"><b>Relevant Coursework: </b>{% if coursework is string %}{{ coursework }}{% else %}{{ coursework|join(', ') }}{% endif %}</div>
+                {% endif %}
 
                 {% if entry.get('awards') %}
                     <div class="meta">Awards: {{ entry.get('awards') | join(', ') }}</div>
@@ -278,7 +301,7 @@
             <h2 class="section-title">Skills &amp; Interests</h2>
             <ul class="skills">
                 {% for key, value in data['skills & interests'].items() %}
-                <li><strong>{{ key }}:</strong> {{ value }}</li>
+                    <li><strong>{{ key }}:</strong> {% if value is string %}{{ value }}{% else %}{{ value|join(', ') }}{% endif %}</li>
                 {% endfor %}
             </ul>
         </section>

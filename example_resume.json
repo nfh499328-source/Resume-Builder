@@ -21,7 +21,13 @@
             "stream": "Operations",
             "country": "Canada",
             "gpa": "3.0",
-            "relevant_course_work": [],
+            "relevant_course_work": [
+                "Operations Management",
+                "Supply Chain Management",
+                "Business Analytics",
+                "Project Management",
+                "Organizational Behaviour"
+            ],
             "thesis": [],
             "awards": []
         },
@@ -34,7 +40,14 @@
             "stream": "Cybersecurity",
             "country": "Canada",
             "gpa": "3.5",
-            "relevant_course_work": [],
+            "relevant_course_work": [
+                "Data Structures and Algorithms",
+                "Computer Networks",
+                "Operating Systems",
+                "Database Systems",
+                "Computer Security",
+                "Applied Cryptography"
+            ],
             "thesis": [],
             "awards": []
         },
@@ -47,7 +60,13 @@
             "stream": "",
             "country": "Canada",
             "gpa": "",
-            "relevant_course_work": [],
+            "relevant_course_work": [
+                "Introduction to Computer Science",
+                "Data Management",
+                "Advanced Functions",
+                "Calculus and Vectors",
+                "English"
+            ],
             "thesis": [],
             "awards": []
         }
@@ -237,7 +256,9 @@
             "role": "Lead Developer",
             "time_period": "APRIL 2026 - SEPTEMBER 2026",
             "all_contributions": {
-                "1": "Designed and developed a 3D version of the snake game using godot"
+                "1": "Designed and developed a 3D version of the snake game using godot",
+                "2": "Implemented player movement, collision detection, snake growth, and score tracking in Godot.",
+                "3": "Built 3D game environments with camera controls, menus, and visual feedback for gameplay events."
             }
         },
         "2": {
@@ -245,7 +266,9 @@
             "role": "Lead Developer",
             "time_period": "JANUARY 2026 - MARCH 2026",
             "all_contributions": {
-                "1": "Designed and developed an agent that can beat snake game using reinforcement learning methods"
+                "1": "Designed and developed an agent that can beat snake game using reinforcement learning methods",
+                "2": "Created a game-state representation and reward function to guide the agent toward food while avoiding collisions.",
+                "3": "Trained and evaluated the agent across varied board states, tuning its learning parameters to improve decision-making."
             }
         },
         "3": {
@@ -280,8 +303,38 @@
         }
     },
     "skills & interests": {
-        "technical": "C, C++, C#, Python, JavaScript, HTML, CSS, SQL, Flask, SQLite, PostgreSQL, Git, Linux, Godot, Reinforcement Learning, REST APIs",
-        "language": "German (Moderately Fluent), English (Fluent)",
-        "Interests": "Reading, Swimming, Chess, Hiking, Photography, Game Development, Cybersecurity CTF Challenges"
+        "technical": [
+            "C",
+            "C++",
+            "C#",
+            "Python",
+            "JavaScript",
+            "HTML",
+            "CSS",
+            "SQL",
+            "Flask",
+            "SQLite",
+            "PostgreSQL",
+            "Git",
+            "Linux",
+            "Godot",
+            "Reinforcement Learning",
+            "REST APIs"
+        ],
+        "language": [
+            "German (Moderately Fluent)",
+            "English (Fluent)"
+        ],
+        "Interests": [
+            "Reading",
+            "Swimming",
+            "Chess",
+            "Hiking",
+            "Photography",
+            "Game Development",
+            "Cybersecurity CTF Challenges",
+            "Running",
+            "Anime"
+        ]
     }
 }
