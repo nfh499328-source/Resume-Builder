@@ -20,6 +20,6 @@ python main.py
 
 Open `http://127.0.0.1:5000` to name and create a resume, or use the tailoring page
 to select a saved resume and tailor it to a job posting. Tailored resumes can be printed as a pdf through the browser. 
-Saved resumes are stored as JSON files in `saved_resumes/` and are excluded from version control. The server listens
+Saved resumes are stored as JSON files in `saved_resumes/`. The server listens
 on the local computer only by default.
 
