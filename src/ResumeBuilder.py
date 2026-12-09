@@ -8,7 +8,10 @@ from nltk.stem import WordNetLemmatizer
 from playwright.sync_api import sync_playwright
 import copy
 class ResumeBuilder:
-
+    """
+    Build and tailor an HTML resume from a stored resume JSON file.
+    """
+    
     def __init__(self, resume_file_path, template_name: str,):
         self.lemmatizer = WordNetLemmatizer()
         self.resume = self.extract_resume(resume_file_path)
