@@ -1,0 +1,144 @@
+{% macro entry_card(group, index, form_values, blank=false) -%}
+<article class="entry-card">
+    <div class="entry-card-top"><button class="remove-entry" type="button">Remove</button></div>
+    <div class="fields">
+        {% for field in group.fields %}
+        {% set values = form_values.getlist(group.key ~ '_' ~ field.name) %}
+        {% set value = values[index] if not blank and index < values|length else '' %}
+        <label>{{ field.label }}
+            {% if field.multiline %}
+            <textarea name="{{ group.key }}_{{ field.name }}" placeholder="{{ field.label }}">{{ value }}</textarea>
+            {% else %}
+            <input type="text" name="{{ group.key }}_{{ field.name }}" value="{{ value }}" autocomplete="off">
+            {% endif %}
+        </label>
+        {% endfor %}
+    </div>
+</article>
+{%- endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create a resume | Resume Builder</title>
+    <style>
+        :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #202b3c; background: #f3f6fa; }
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        header, main { width: min(940px, calc(100% - 32px)); margin: 0 auto; }
+        header { padding: 28px 0 16px; }
+        h1 { margin: 0 0 8px; font-size: 30px; }
+        h2 { margin: 0 0 16px; font-size: 21px; }
+        p { color: #526174; line-height: 1.5; }
+        nav { display: flex; gap: 16px; margin-top: 16px; }
+        a { color: #155eef; }
+        main { padding-bottom: 48px; }
+        form { display: grid; gap: 18px; }
+        fieldset, section { min-width: 0; margin: 0; padding: 22px; border: 1px solid #d8e0eb; border-radius: 12px; background: #fff; }
+        legend { padding: 0 8px; font-weight: 700; }
+        .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+        input, textarea { width: 100%; padding: 10px 11px; border: 1px solid #bec9d8; border-radius: 7px; font: inherit; }
+        textarea { min-height: 96px; resize: vertical; }
+        .entry-list { display: grid; gap: 12px; }
+        .entry-card { padding: 16px; border: 1px solid #e0e6ef; border-radius: 9px; }
+        .entry-card-top { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+        button { padding: 10px 14px; border: 0; border-radius: 7px; background: #155eef; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+        button.secondary { background: #e8efff; color: #174ea6; }
+        button.remove-entry { padding: 6px 10px; background: #fff0f0; color: #a32121; }
+        .section-actions { margin-top: 12px; }
+        .primary-action { justify-self: start; padding: 13px 20px; }
+        .error { padding: 12px 14px; border: 1px solid #e5a5a5; border-radius: 8px; background: #fff0f0; color: #8e1c1c; }
+        .hint { margin: 0 0 14px; font-size: 14px; }
+        @media (max-width: 620px) {
+            .fields { grid-template-columns: 1fr; }
+            fieldset, section { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Create your resume</h1>
+        <p>Enter your information and save it on this server. You can then select it and tailor it to a job posting.</p>
+        <nav><a href="{{ url_for('tailor_page') }}">Tailor a saved resume</a></nav>
+    </header>
+    <main>
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        <form method="post">
+            <fieldset>
+                <legend>Resume name</legend>
+                <label for="resume_name">Name for your saved resume
+                    <input id="resume_name" type="text" name="resume_name" value="{{ form_values.get('resume_name', '') }}" placeholder="e.g. Software Developer Resume" maxlength="100" required>
+                </label>
+                <p class="hint">This name helps you identify the resume in your saved-resume list and is not printed on the resume.</p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Personal information</legend>
+                <div class="fields">
+                    {% for field in personal_fields %}
+                    <label>{{ field.label }}
+                        <input type="text" name="personal_{{ field.name }}" value="{{ form_values.get('personal_' ~ field.name, '') }}" {% if field.required %}required{% endif %} autocomplete="off">
+                    </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            {% for group in entry_groups %}
+            <section>
+                <h2>{{ group.title }}</h2>
+                {% if group.key in ['work', 'volunteer', 'projects'] %}
+                <p class="hint">Enter one contribution per line. You can add multiple entries.</p>
+                {% endif %}
+                <div class="entry-list" data-entry-list="{{ group.key }}">
+                    {% for index in range(entry_counts[group.key]) %}
+                    {{ entry_card(group, index, form_values) }}
+                    {% endfor %}
+                </div>
+                <div class="section-actions">
+                    <button class="secondary" type="button" data-add-entry="{{ group.key }}">Add {{ group.singular }}</button>
+                </div>
+                <template id="{{ group.key }}-template">{{ entry_card(group, 0, form_values, true) }}</template>
+            </section>
+            {% endfor %}
+
+            <fieldset>
+                <legend>Skills and interests</legend>
+                <p class="hint">Separate items with commas.</p>
+                <div class="fields">
+                    {% for field in skill_fields %}
+                    <label>{{ field.label }}
+                        <input type="text" name="skills_{{ field.name }}" value="{{ form_values.get('skills_' ~ field.name, '') }}" autocomplete="off">
+                    </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            <button class="primary-action" type="submit">Save resume</button>
+        </form>
+    </main>
+    <script>
+        document.querySelectorAll("[data-add-entry]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const key = button.dataset.addEntry;
+                const template = document.getElementById(`${key}-template`);
+                document.querySelector(`[data-entry-list="${key}"]`).append(template.content.cloneNode(true));
+            });
+        });
+
+        document.addEventListener("click", (event) => {
+            const button = event.target.closest(".remove-entry");
+            if (!button) return;
+
+            const card = button.closest(".entry-card");
+            const list = card.parentElement;
+            if (list.children.length > 1) {
+                card.remove();
+            } else {
+                card.querySelectorAll("input, textarea").forEach((field) => { field.value = ""; });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -3,7 +3,7 @@ import math
 import json
 import re
 from pathlib import Path
-from jinja2 import Environment, PackageLoader, select_autoescape
+from jinja2 import Environment, PackageLoader
 from nltk.stem import WordNetLemmatizer
 from playwright.sync_api import sync_playwright
 import copy
@@ -16,6 +16,7 @@ class ResumeBuilder:
         self.html = self.create_html(self.template, self.resume)
 
     def extract_resume(self, file_path):
+        """Extracts resume json data from given file path"""
         with open(file_path, "r", encoding="utf-8") as file:
             resume_json = json.load(file)
         
@@ -23,9 +24,10 @@ class ResumeBuilder:
 
 
     def create_html(self, template_name: str, data):
+
         env = Environment(
             loader=PackageLoader("src"),
-            autoescape=select_autoescape()
+            autoescape=True,
         )
         template = env.get_template(template_name)
         return template.render(data=data)
@@ -44,7 +46,7 @@ class ResumeBuilder:
                     "() => Math.max(document.body.scrollHeight, "
                     "document.documentElement.scrollHeight)"
                 )
-                return round(scroll_height / 749, 3)
+                return round(scroll_height / 972, 3)
             finally:
                 browser.close()
 
@@ -104,7 +106,7 @@ class ResumeBuilder:
 
         def weighted_vector(terms: Counter[str]) -> dict[str, float]:
             """
-            Applies TF-IDF to given terms. This gives repeated terms more weight but with diminishing returns
+            Applies TF-IDF style weighted dictionary to given terms. This gives repeated terms more weight but with diminishing returns
             """
             return {
                 term: (1 + math.log(count))
@@ -195,7 +197,7 @@ class ResumeBuilder:
         #Keep personal information
         tailored_resume['personal info'] = self.resume['personal info']
 
-        #Keep best education
+        #Keep most relevant education
         most_relevant_score = -1
         most_relevant_education = {}
         for education in self.resume['education'].values():
@@ -208,7 +210,7 @@ class ResumeBuilder:
 
         tailored_resume['education'] = {"1":most_relevant_education}
 
-        #Get relevant skills
+        #Get top 8 relevant skills
         tailored_resume['skills & interests'] = {}
         for category, values in self.resume["skills & interests"].items():
             top_skills = sorted(
@@ -218,7 +220,7 @@ class ResumeBuilder:
             )[:8]
             tailored_resume['skills & interests'][category] = top_skills
 
-        #Select top 4 scored work experience, volunteer experience, and applied projects
+        #Score each experience/project
         tailored_resume['work experience'] = {}
         tailored_resume['volunteer experience'] = {}
         tailored_resume['applied projects'] = {}
@@ -235,7 +237,7 @@ class ResumeBuilder:
                     json.dumps(value, ensure_ascii=False), job_posting_key_terms
                 )
                 scores[category][key] = (score, value)
-
+        #Extract top 4 most relevant experiences
         ranked_entries = sorted(
             (
                 (score, category, key, value)
@@ -250,7 +252,7 @@ class ResumeBuilder:
             tailored_resume[category][key] = copy.deepcopy(value)
 
 
-        #Keep the three contributions most relevant to the job posting per entry
+        #Keep the 4 contributions most relevant to the job posting per entry
         for category in categories:
             for entry in tailored_resume[category].values():
                 contributions = entry.get("all_contributions", {})
@@ -263,7 +265,7 @@ class ResumeBuilder:
                         reverse=True,
                     )[:4]
                 )
-
+        
         self.html = self.create_html(self.template, tailored_resume)
         
     

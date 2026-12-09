@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tailor a resume | Resume Builder</title>
+    <style>
+        :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #202b3c; background: #f3f6fa; }
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        header, main { width: min(760px, calc(100% - 32px)); margin: 0 auto; }
+        header { padding: 28px 0 16px; }
+        h1 { margin: 0 0 8px; font-size: 30px; }
+        p { color: #526174; line-height: 1.5; }
+        nav { margin-top: 16px; }
+        a { color: #155eef; }
+        main { padding-bottom: 48px; }
+        form { display: grid; gap: 16px; padding: 22px; border: 1px solid #d8e0eb; border-radius: 12px; background: #fff; }
+        label { display: grid; gap: 7px; font-weight: 700; }
+        select, textarea { width: 100%; padding: 11px; border: 1px solid #bec9d8; border-radius: 7px; font: inherit; }
+        textarea { min-height: 300px; resize: vertical; }
+        button { justify-self: start; padding: 12px 17px; border: 0; border-radius: 7px; background: #155eef; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+        .error { padding: 12px 14px; border: 1px solid #e5a5a5; border-radius: 8px; background: #fff0f0; color: #8e1c1c; }
+        .empty { padding: 20px; border: 1px solid #d8e0eb; border-radius: 12px; background: #fff; }
+        @media (max-width: 620px) { form { padding: 16px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tailor a resume</h1>
+        <p>Choose a resume saved on this server and paste the job posting. The tailored resume will appear on the next page.</p>
+        <nav><a href="{{ url_for('home') }}">Create another resume</a></nav>
+    </header>
+    <main>
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        {% if resumes %}
+        <form method="post">
+            <label for="resume_id">Saved resume</label>
+            <select id="resume_id" name="resume_id" required>
+                <option value="">Select a resume</option>
+                {% for resume in resumes %}
+                <option value="{{ resume.id }}" {% if resume.id == selected_id %}selected{% endif %}>{{ resume.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="job_posting">Job posting</label>
+            <textarea id="job_posting" name="job_posting" required>{{ job_posting }}</textarea>
+            <button type="submit">Tailor resume</button>
+        </form>
+        {% else %}
+        <div class="empty">
+            <p>You do not have any saved resumes yet.</p>
+            <a href="{{ url_for('home') }}">Create a resume</a>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>

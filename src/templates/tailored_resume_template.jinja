@@ -200,7 +200,12 @@
                     <div class="meta">{{entry.get('city')}}, {{entry.get('province')}}</div>
                 </div>
                 <div class="entry-header">
-                    <div class="contact"><b>{{""~entry.get('degree_name')~","}} {{""~entry.get('stream')~","}}</b>{{ entry.get('gpa') }}</div>
+                    <div class="contact">
+                        {% set degree_name = entry.get('degree_name') %}
+                        {% set stream = entry.get('stream') %}
+                        {% set gpa = entry.get('gpa') %}
+                        <b>{% if degree_name %}{{ degree_name }}{% endif %}{% if degree_name and stream %}, {% endif %}{% if stream %}{{ stream }}{% endif %}</b>{% if gpa %}{% if degree_name or stream %}, {% endif %}{{ gpa }}{% endif %}
+                    </div>
                     <div class="meta">{{ entry.get('graduation_date') }}</div>
                 </div>
 

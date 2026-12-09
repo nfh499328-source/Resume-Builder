@@ -1,3 +1,4 @@
 Jinja2>=3.1,<4
+Flask>=3.0,<4
 nltk>=3.9,<4
 playwright>=1.65,<2
