@@ -1,5 +1,5 @@
 # Resume Builder
-This program uses natural language processing to customize created or saved resumes for any job postings
+This program uses natural language processing to customize resumes for any job postings
 
 ## Set up
 This project uses python 3.14.0
